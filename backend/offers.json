@@ -1,0 +1,5 @@
+[
+  {"id": "offer_discount", "title": "Sustainable Shopping Discount", "description": "SAMPLE offer: 10% off at a partner eco store (demo only)", "cost": 50, "valid_days": 30},
+  {"id": "offer_bag", "title": "Reusable Shopping Bag", "description": "SAMPLE offer: free reusable tote (demo only)", "cost": 80, "valid_days": 45},
+  {"id": "offer_coupon", "title": "Eco-friendly Product Coupon", "description": "SAMPLE offer: coupon for eco products (demo only)", "cost": 120, "valid_days": 60}
+]

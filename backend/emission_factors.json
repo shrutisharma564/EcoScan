@@ -1,0 +1,35 @@
+{
+  "_meta": {
+    "unit": "kg CO2e per kg garment (or per kg fibre where basis = fibre)",
+    "bases": {
+      "garment": "Cradle-to-gate garment production (fibre, yarn, fabric, dyeing/finishing, assembly). China scenario. Use phase and end-of-life excluded.",
+      "fibre": "Fibre production only. This UNDERSTATES the garment footprint (no spinning, dyeing, assembly)."
+    },
+    "sources": {
+      "S1": {
+        "citation": "Forfora N. et al. (2026). A Comparative Life Cycle Assessment of T-Shirt Production Using Viscose, Lyocell, Cotton, and Polyester. Sustainability 18(8):4070.",
+        "url": "https://doi.org/10.3390/su18084070"
+      },
+      "S2": {
+        "citation": "Moazzem S. et al. (2018). Carbon footprint assessment of textile products (Table 1: GHG emissions during fibre production). J. Fiber Bioeng. Inform. 11(1):1-14.",
+        "url": "https://doc.global-sci.org/uploads/Issue/JFBI/v11n1/111_1.pdf"
+      }
+    }
+  },
+  "materials": {
+    "cotton":    {"factor": 14.1, "low": 14.1, "high": 32.0, "basis": "garment", "source_ids": ["S1"], "note": "14.1 = S1 estimate (cotton T-shirt, China). 32 = higher value S1 cites from earlier literature."},
+    "polyester": {"factor": 19.6, "low": 19.6, "high": 78.3, "basis": "garment", "source_ids": ["S1"], "note": "Range of polyester T-shirt values reported in literature cited by S1; lower bound used as the central value (conservative)."},
+    "viscose":   {"factor": 20.7, "low": null, "high": null, "basis": "garment", "source_ids": ["S1"], "note": "S1 gives 18.9 excluding embedded carbon credit of 1.8, i.e. 20.7 before the credit."},
+    "wool":      {"factor": 20.79, "low": null, "high": null, "basis": "fibre", "source_ids": ["S2"], "note": "Fibre production only (20,790 kg CO2e per tonne)."},
+    "nylon":     {"factor": 8.07, "low": null, "high": null, "basis": "fibre", "source_ids": ["S2"], "note": "Fibre production only (8,070 kg CO2e per tonne)."},
+    "acrylic":   {"factor": 7.577, "low": null, "high": null, "basis": "fibre", "source_ids": ["S2"], "note": "Fibre production only (7,577 kg CO2e per tonne)."},
+    "silk":      {"factor": 2.031, "low": null, "high": null, "basis": "fibre", "source_ids": ["S2"], "note": "Fibre production only (2,031 kg CO2e per tonne)."},
+    "linen":     {"factor": 0.335, "low": null, "high": null, "basis": "fibre", "source_ids": ["S2"], "note": "Flax fibre production only (335 kg CO2e per tonne)."},
+    "unknown":   {"factor": null, "low": null, "high": null, "basis": "garment", "source_ids": [], "note": "No factor: user must select a material."}
+  },
+  "default_weights_kg": {
+    "t-shirt": 0.18, "shirt": 0.25, "jeans": 0.65, "trousers": 0.40, "dress": 0.35,
+    "skirt": 0.30, "jacket": 0.80, "sweater": 0.50, "hoodie": 0.60, "shorts": 0.25,
+    "saree": 0.50, "kurta": 0.30, "other": 0.30
+  }
+}

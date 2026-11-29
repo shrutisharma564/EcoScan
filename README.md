@@ -1,0 +1,213 @@
+# EcoScan – Clothing Carbon Footprint Scanner
+
+*Scan your clothes. Understand your impact. Choose a greener future.*
+
+## Overview
+
+EcoScan is an AI-powered clothing carbon footprint scanner that helps users understand the environmental impact of their clothing.
+
+Upload a clothing image and Gemini AI identifies the garment. A Python (FastAPI) engine estimates its carbon footprint and potential reuse savings using research-based emission factors.
+
+Users can track their scans, earn points and badges, explore sustainable recommendations, and manage their activity through a personal dashboard.
+
+Each user has a private account. PostgreSQL is supported for deployment, while SQLite is used for local development.
+
+## Key Features
+
+- **User Authentication:** Secure signup and login.
+- **AI Clothing Scanner:** Upload JPG, PNG, or WEBP images (up to 5 MB).
+- **Gemini AI Recognition:** Identifies garment category, material, colour, and pattern.
+- **Manual Confirmation:** Allows users to review and correct detected details.
+- **Carbon Footprint Calculator:** Estimates CO₂e using documented emission factors.
+- **Reuse Savings:** Shows potential emissions saved by reusing clothing.
+- **Dashboard:** Tracks user activity and environmental impact.
+- **Rewards and Badges:** Earn points through scans and eco-friendly activities.
+- **Scan History:** Review previous clothing scans.
+- **Eco Recommendations:** Explore reuse, care, repair, donation, and recycling options.
+
+## Tech Stack
+
+| Layer | Technologies |
+|---|---|
+| Frontend | React, TypeScript, Vite, CSS |
+| Backend | Python, FastAPI |
+| AI | Google Gemini API (`google-genai`) |
+| Database | SQLAlchemy, PostgreSQL, SQLite |
+| Communication | REST API, JSON, JWT |
+
+## Run Locally (Windows PowerShell)
+
+### Prerequisites
+
+- Python
+- Node.js and npm
+- Gemini API key from Google AI Studio
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/YOUR_USERNAME/EcoScan.git
+cd EcoScan
+```
+
+### 2. Configure the backend
+
+Create your environment file:
+
+```powershell
+Copy-Item backend\.env.example backend\.env
+```
+
+Edit `backend\.env` and configure:
+
+```env
+GEMINI_API_KEY=your_gemini_api_key
+GEMINI_MODEL=gemini-3.8-flash
+SECRET_KEY=your_long_random_secret
+DATABASE_URL=sqlite:///./ecoscan.db
+ALLOWED_ORIGINS=http://localhost:5173,http://127.0.0.1:5173
+ENV=development
+```
+
+Use your own API key and a strong random secret. Never commit `.env` to GitHub.
+
+### 3. Start the backend
+
+```powershell
+.\run_backend.ps1
+```
+
+Backend API documentation:
+
+http://127.0.0.1:8000/docs
+
+### 4. Start the frontend
+
+Open a new terminal:
+
+```powershell
+.\run_frontend.ps1
+```
+
+Open the application:
+
+http://localhost:5173
+
+### 5. Optional testing
+
+```powershell
+cd backend
+python scripts/test_gemini.py shirt.jpg jeans.png
+pytest
+```
+
+For PostgreSQL, configure `DATABASE_URL` in `backend/.env` with your database connection string.
+
+## Environment Variables
+
+| Variable | Purpose |
+|---|---|
+| `GEMINI_API_KEY` | Gemini API authentication |
+| `GEMINI_MODEL` | Gemini model selection |
+| `SECRET_KEY` | JWT signing secret |
+| `DATABASE_URL` | Database connection |
+| `ALLOWED_ORIGINS` | Backend CORS allow-list |
+| `ENV` | Application environment |
+| `VITE_API_URL` | Frontend backend API URL |
+
+## Architecture
+
+```text
+React + TypeScript
+        |
+        | REST / JSON + JWT
+        v
+     FastAPI
+        |
+        +---- Gemini AI Service
+        |
+        +---- Carbon Footprint Engine
+        |
+        +---- Reward / Badge Engine
+        |
+        +---- SQLAlchemy
+                  |
+             PostgreSQL
+             / SQLite
+```
+
+## Carbon Footprint Methodology
+
+The estimated footprint is calculated using:
+
+**Footprint = Garment Weight (kg) × Emission Factor (kg CO₂e/kg)**
+
+Potential reuse savings are estimated by comparing new garment production emissions against reuse, assuming zero new production emissions for the reused garment within the same system boundary.
+
+Emission factors are based on the research papers documented in [`docs/EMISSION_SOURCES.md`](docs/EMISSION_SOURCES.md).
+
+The estimates represent cradle-to-gate garment production and are not certified measurements. Fibre-only factors are flagged as potentially understating the total footprint.
+
+## API Endpoints
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| POST | `/api/auth/signup` | User registration |
+| POST | `/api/auth/login` | User login |
+| GET / PATCH | `/api/auth/me` | User profile |
+| POST | `/api/analyze` | AI clothing analysis |
+| POST | `/api/calculate` | Carbon calculation |
+| GET | `/api/history` | Scan history |
+| GET | `/api/dashboard` | Dashboard data |
+| GET | `/api/badges` | User badges |
+| GET | `/api/rewards` | Available rewards |
+| POST | `/api/rewards/redeem` | Redeem rewards |
+| POST | `/api/rewards/redemptions/{id}/use` | Use redemption |
+| GET | `/health` | Health check |
+
+Protected endpoints require a Bearer token.
+
+## Rewards System
+
+Users earn points through activities:
+
+- First successful scan: 20 points
+- Complete clothing details: 10 points
+- User-verified material: 10 points
+- Three-scan challenge: 25 points (once)
+
+The application includes sample reward offers costing 50, 80, and 120 points, with sample validity periods of 30, 45, and 60 days.
+
+**Note:** Current reward offers are for demonstration purposes. Real coupon redemption requires partner integration.
+
+## Security
+
+- Password hashing using bcrypt
+- JWT-based authentication (7-day validity)
+- Per-user data isolation
+- Image type, size, and content validation
+- Image resizing before AI processing
+- Backend-only Gemini API key
+- CORS allow-list and rate limiting
+
+Authentication tokens are currently stored in localStorage. HttpOnly cookie-based authentication is a possible future improvement.
+
+## Deployment and Documentation
+
+- [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) – Deployment instructions
+- [`docs/CHECKLIST.md`](docs/CHECKLIST.md) – Project completion checklist
+- [`docs/EMISSION_SOURCES.md`](docs/EMISSION_SOURCES.md) – Research references
+
+Live demo: *Will be added after deployment.*
+
+## Future Scope
+
+- Email verification and password reset
+- Alembic database migrations
+- Real coupon and sustainability partner integrations
+- Use-phase and end-of-life lifecycle emissions
+- Additional research-backed emission factors
+
+---
+
+**EcoScan – Making sustainable clothing choices easier, one scan at a time.**
