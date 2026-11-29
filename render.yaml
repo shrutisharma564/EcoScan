@@ -1,11 +1,15 @@
+
 databases:
   - name: ecoscan-db
     databaseName: ecoscan
     user: ecoscan
+    plan: free
+
 services:
   - type: web
     name: ecoscan-api
     runtime: python
+    plan: free
     rootDir: backend
     buildCommand: pip install -r requirements.txt
     startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
@@ -24,6 +28,6 @@ services:
       - key: GEMINI_API_KEY
         sync: false
       - key: GEMINI_MODEL
-        value: gemini-2.5-flash
+        value: gemini-3.8-flash
       - key: ALLOWED_ORIGINS
         sync: false
