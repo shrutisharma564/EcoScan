@@ -23,7 +23,7 @@ Each user has a private account. PostgreSQL is supported for deployment, while S
 
 ## Key Features
 
-- **User Authentication:** Secure signup and login.
+- **User Authentication:** Secure signup and login with email-based password recovery.
 - **AI-Powered Clothing Scanner:** Upload JPG, PNG, or WEBP images (up to 5 MB).
 - **Gemini AI Recognition:** Identifies garment category, material, colour, and pattern.
 - **Manual Confirmation:** Allows users to review and correct detected details.
@@ -100,6 +100,9 @@ SECRET_KEY=your_long_random_secret
 DATABASE_URL=sqlite:///./ecoscan.db
 ALLOWED_ORIGINS=http://localhost:5173,http://127.0.0.1:5173
 ENV=development
+RESEND_API_KEY=your_resend_api_key
+EMAIL_FROM=EcoScan <your-verified-sender-domain>
+FRONTEND_URL=http://localhost:5173
 ```
 
 Use your own API key and a strong random secret. Never commit `.env` to GitHub.
@@ -150,6 +153,9 @@ For PostgreSQL, configure `DATABASE_URL` in `backend/.env` with your database co
 | `DATABASE_URL` | Database connection |
 | `ALLOWED_ORIGINS` | Backend CORS allow-list |
 | `ENV` | Application environment |
+| `RESEND_API_KEY` | Resend email API key for password reset |
+| `EMAIL_FROM` | Verified sender address configured in Resend |
+| `FRONTEND_URL` | Frontend URL used to build reset links |
 | `VITE_API_URL` | Frontend backend API URL |
 
 ## Architecture
@@ -191,6 +197,9 @@ The estimates represent cradle-to-gate garment production and are not certified 
 |---|---|---|
 | POST | `/api/auth/signup` | User registration |
 | POST | `/api/auth/login` | User login |
+| POST | `/api/auth/forgot-password` | Send reset link to registered email |
+| POST | `/api/auth/change-password-link` | Send reset link for logged-in user |
+| POST | `/api/auth/reset-password` | Set a new password using reset token |
 | GET / PATCH | `/api/auth/me` | User profile |
 | POST | `/api/analyze` | AI clothing analysis |
 | POST | `/api/calculate` | Carbon calculation |
@@ -220,6 +229,8 @@ The application includes sample reward offers costing 50, 80, and 120 points, wi
 ## Security
 
 - Password hashing using bcrypt
+- Single-use, 30-minute password reset tokens stored as SHA-256 hashes
+- Generic forgot-password response to reduce account enumeration
 - JWT-based authentication (7-day validity)
 - Per-user data isolation
 - Image type, size, and content validation
@@ -245,7 +256,7 @@ Additional documentation:
 
 ## Future Scope
 
-- Email verification and password reset
+- Email verification
 - Alembic database migrations
 - Real coupon and sustainability partner integrations
 - Use-phase and end-of-life lifecycle emissions
