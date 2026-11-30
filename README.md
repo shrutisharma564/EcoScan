@@ -4,10 +4,10 @@
 
 ## Live Demo
 
-- **Live Website:** https://eco-scan-zeta.vercel.app/
-- **Backend API:** https://ecoscan-api-4nkc.onrender.com/
-- **API Documentation:** https://ecoscan-api-4nkc.onrender.com/docs
-- **Demo Video:** Coming soon
+- **Live Website:** [Open EcoScan](https://eco-scan-zeta.vercel.app/)
+- **Demo Video:** [Watch EcoScan Live Demo](https://drive.google.com/file/d/110fM6GLEywEdPteR7KVPvPhJCVgyZzqY/view?usp=drivesdk)
+- **Backend API:** [EcoScan API](https://ecoscan-api-4nkc.onrender.com/)
+- **API Documentation:** [Explore API Docs](https://ecoscan-api-4nkc.onrender.com/docs)
 
 > **Note:** The backend is hosted on Render's free plan and may take some time to wake up after inactivity.
 
@@ -112,7 +112,9 @@ Use your own API key and a strong random secret. Never commit `.env` to GitHub.
 
 Backend API documentation:
 
+```text
 http://127.0.0.1:8000/docs
+```
 
 ### 4. Start the Frontend
 
@@ -124,7 +126,9 @@ Open a new terminal:
 
 Open the application:
 
+```text
 http://localhost:5173
+```
 
 ### 5. Optional Testing
 
