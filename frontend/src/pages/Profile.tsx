@@ -12,9 +12,12 @@ export default function Profile({ go }: { go: (p: Page) => void }) {
   const [msg, setMsg] = useState("");
   const [dash, setDash] = useState<Dashboard | null>(null);
   const [badges, setBadges] = useState<Badge[]>([]);
+  const [passwordMsg, setPasswordMsg] = useState("");
+  const [passwordBusy, setPasswordBusy] = useState(false);
   useEffect(() => { api.dashboard().then(setDash).catch(() => {}); api.badges().then((r) => setBadges(r.badges)).catch(() => {}); }, []);
   if (!user) return <LoadingSpinner />;
 
+  const sendPasswordLink = async () => { setPasswordMsg(""); setPasswordBusy(true); try { const r = await api.changePasswordLink(); setPasswordMsg(r.message); } catch (e) { setPasswordMsg((e as Error).message); } finally { setPasswordBusy(false); } };
   const save = async () => {
     setMsg("");
     try { const r = await api.updateName(name.trim()); setUser(r.user); setMsg("Saved."); } catch (e) { setMsg((e as Error).message); }
@@ -28,6 +31,11 @@ export default function Profile({ go }: { go: (p: Page) => void }) {
           <label>Email<input type="text" value={user.email} disabled /></label>
           <p className="muted small">Member since {new Date(user.created_at).toLocaleDateString()}</p>
           <button className="btn" disabled={!name.trim() || name === user.name} onClick={save}>Save name</button>
+          <hr />
+          <h3>Change Password</h3>
+          <p className="muted small">We will send a secure password reset link to {user.email}.</p>
+          <button className="btn btn-outline" disabled={passwordBusy} onClick={sendPasswordLink}>{passwordBusy ? "Sending..." : "Send password reset link"}</button>
+          {passwordMsg && <div className="alert info" role="status">{passwordMsg}</div>}
           {msg && <span className="small"> {msg}</span>}
         </div>
         <div>
