@@ -155,3 +155,41 @@ def test_redemption_status_and_expiry():
     assert client.post(f"/api/rewards/redemptions/{r2['id']}/use", headers=h).status_code == 400
     h2 = signup("c@example.com")
     assert client.post(f"/api/rewards/redemptions/{rid}/use", headers=h2).status_code == 400  # not someone else's coupon
+
+
+def test_password_reset_flow(monkeypatch):
+    import auth
+    from models import PasswordResetToken, User
+
+    sent = {}
+    monkeypatch.setattr(auth, "_send_reset_email", lambda email, token: sent.update(email=email, token=token))
+    signup("reset@example.com")
+    response = client.post("/api/auth/forgot-password", json={"email": "RESET@example.com"})
+    assert response.status_code == 200
+    assert sent["email"] == "reset@example.com"
+    assert response.json()["message"].startswith("If an account exists")
+    changed = client.post("/api/auth/reset-password", json={"token": sent["token"], "password": "newpassword123"})
+    assert changed.status_code == 200
+    assert client.post("/api/auth/login", json={"email": "reset@example.com", "password": "password123"}).status_code == 401
+    assert client.post("/api/auth/login", json={"email": "reset@example.com", "password": "newpassword123"}).status_code == 200
+    assert client.post("/api/auth/reset-password", json={"token": sent["token"], "password": "anotherpass123"}).status_code == 400
+
+
+def test_forgot_password_does_not_reveal_unknown_email(monkeypatch):
+    import auth
+    monkeypatch.setattr(auth, "_send_reset_email", lambda email, token: None)
+    known = client.post("/api/auth/forgot-password", json={"email": "unknown@example.com"})
+    signup("known@example.com")
+    existing = client.post("/api/auth/forgot-password", json={"email": "known@example.com"})
+    assert known.status_code == existing.status_code == 200
+    assert known.json() == existing.json()
+
+
+def test_profile_change_password_link_uses_authenticated_email(monkeypatch):
+    import auth
+    sent = {}
+    monkeypatch.setattr(auth, "_send_reset_email", lambda email, token: sent.update(email=email, token=token))
+    headers = signup("profile@example.com")
+    response = client.post("/api/auth/change-password-link", headers=headers)
+    assert response.status_code == 200
+    assert sent["email"] == "profile@example.com"
