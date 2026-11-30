@@ -36,6 +36,9 @@ export const api = {
   login: (email: string, password: string) => request<{ token: string; user: User }>("/api/auth/login", send("POST", { email, password })),
   me: () => request<{ user: User }>("/api/auth/me"),
   updateName: (name: string) => request<{ user: User }>("/api/auth/me", send("PATCH", { name })),
+  forgotPassword: (email: string) => request<{ message: string }>("/api/auth/forgot-password", send("POST", { email })),
+  changePasswordLink: () => request<{ message: string }>("/api/auth/change-password-link", send("POST", {})),
+  resetPassword: (token: string, password: string) => request<{ message: string }>("/api/auth/reset-password", send("POST", { token, password })),
   analyze(file: File) { const f = new FormData(); f.append("file", file); return request<AnalyzeResponse>("/api/analyze", { method: "POST", body: f }); },
   calculate: (data: { category: string; material: string; weight_kg: number; material_source: "ai" | "user"; color: string; description: string }) =>
     request<CalcResponse>("/api/calculate", send("POST", data)),
