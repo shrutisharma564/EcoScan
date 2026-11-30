@@ -33,6 +33,7 @@ export default function AuthPage({ mode, go, notice }: { mode: "login" | "signup
           <label>Email<input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" /></label>
           <label>Password{isSignup && <span className="muted small"> (min 8 characters)</span>}
             <input type="password" required maxLength={72} value={password} onChange={(e) => setPassword(e.target.value)} autoComplete={isSignup ? "new-password" : "current-password"} /></label>
+          {!isSignup && <p className="small"><button type="button" className="link" onClick={() => go("forgot-password")}>Forgot Password?</button></p>}
           {error && <div className="alert" role="alert">{error}</div>}
           {busy ? <LoadingSpinner label="Please wait..." /> : <button className="btn full" type="submit">{isSignup ? "Sign up" : "Log in"}</button>}
         </form>

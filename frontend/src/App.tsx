@@ -11,12 +11,14 @@ import Rewards from "./pages/Rewards";
 import History from "./pages/History";
 import Profile from "./pages/Profile";
 import About from "./pages/About";
+import ForgotPassword from "./pages/ForgotPassword";
+import ResetPassword from "./pages/ResetPassword";
 import { useAuth } from "./context/AuthContext";
 import type { AnalyzeResponse, Page } from "./types";
 
-const PAGES: Page[] = ["home", "login", "signup", "dashboard", "scanner", "analysis", "rewards", "history", "profile", "about"];
-const PUBLIC: Page[] = ["home", "about", "login", "signup"];
-const fromHash = (): Page => { const h = window.location.hash.slice(1) as Page; return PAGES.includes(h) ? h : "home"; };
+const PAGES: Page[] = ["home", "login", "signup", "dashboard", "scanner", "analysis", "rewards", "history", "profile", "about", "forgot-password", "reset-password"];
+const PUBLIC: Page[] = ["home", "about", "login", "signup", "forgot-password", "reset-password"];
+const fromHash = (): Page => { const h = window.location.hash.slice(1).split("?")[0] as Page; return PAGES.includes(h) ? h : "home"; };
 
 function cachedAnalysis(): AnalyzeResponse | null {
   try { return JSON.parse(localStorage.getItem("ecoscan_last_analysis") ?? "null"); } catch { return null; }
@@ -35,6 +37,7 @@ export default function App() {
   }, []);
 
   const go = (p: Page) => { window.location.hash = p; window.scrollTo(0, 0); };
+  const resetToken = new URLSearchParams(window.location.hash.split("?")[1] ?? "").get("token") ?? "";
   const onAnalyzed = (a: AnalyzeResponse, url: string) => {
     setAnalysis(a); setPreview(url);
     try { localStorage.setItem("ecoscan_last_analysis", JSON.stringify(a)); } catch { /* ignore */ }
@@ -48,6 +51,8 @@ export default function App() {
   else switch (page) {
     case "home": view = <Home go={go} />; break;
     case "login": case "signup": view = <AuthPage mode={page} go={go} />; break;
+    case "forgot-password": view = <ForgotPassword go={go} />; break;
+    case "reset-password": view = <ResetPassword token={resetToken} go={go} />; break;
     case "dashboard": view = <Dashboard go={go} />; break;
     case "scanner": view = <Scanner onAnalyzed={onAnalyzed} />; break;
     case "analysis": view = <Analysis analysis={analysis} preview={preview} go={go} />; break;
