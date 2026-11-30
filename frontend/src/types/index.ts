@@ -1,7 +1,7 @@
 export const CATEGORIES = ["t-shirt", "shirt", "jeans", "trousers", "dress", "skirt", "jacket", "sweater", "hoodie", "shorts", "saree", "kurta", "other"];
 export const MATERIALS = ["cotton", "polyester", "wool", "linen", "viscose", "nylon", "silk", "acrylic"];
 
-export type Page = "home" | "login" | "signup" | "dashboard" | "scanner" | "analysis" | "rewards" | "history" | "profile" | "about";
+export type Page = "home" | "login" | "signup" | "dashboard" | "scanner" | "analysis" | "rewards" | "history" | "profile" | "about" | "forgot-password" | "reset-password";
 
 export interface User { id: number; name: string; email: string; created_at: string }
 export interface SourceRef { id: string; citation: string; url: string }
