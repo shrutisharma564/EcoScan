@@ -1,12 +1,21 @@
-# EcoScan – Clothing Carbon Footprint Scanner
+# EcoScan – AI-Powered Clothing Carbon Footprint Scanner
 
 *Scan your clothes. Understand your impact. Choose a greener future.*
+
+## Live Demo
+
+- **Live Website:** https://eco-scan-zeta.vercel.app/
+- **Backend API:** https://ecoscan-api-4nkc.onrender.com/
+- **API Documentation:** https://ecoscan-api-4nkc.onrender.com/docs
+- **Demo Video:** Coming soon
+
+> **Note:** The backend is hosted on Render's free plan and may take some time to wake up after inactivity.
 
 ## Overview
 
 EcoScan is an AI-powered clothing carbon footprint scanner that helps users understand the environmental impact of their clothing.
 
-Upload a clothing image and Gemini AI identifies the garment. A Python (FastAPI) engine estimates its carbon footprint and potential reuse savings using research-based emission factors.
+Upload a clothing image and Google Gemini AI identifies the garment. A Python (FastAPI) engine estimates its carbon footprint and potential reuse savings using research-based emission factors.
 
 Users can track their scans, earn points and badges, explore sustainable recommendations, and manage their activity through a personal dashboard.
 
@@ -15,7 +24,7 @@ Each user has a private account. PostgreSQL is supported for deployment, while S
 ## Key Features
 
 - **User Authentication:** Secure signup and login.
-- **AI Clothing Scanner:** Upload JPG, PNG, or WEBP images (up to 5 MB).
+- **AI-Powered Clothing Scanner:** Upload JPG, PNG, or WEBP images (up to 5 MB).
 - **Gemini AI Recognition:** Identifies garment category, material, colour, and pattern.
 - **Manual Confirmation:** Allows users to review and correct detected details.
 - **Carbon Footprint Calculator:** Estimates CO₂e using documented emission factors.
@@ -24,6 +33,29 @@ Each user has a private account. PostgreSQL is supported for deployment, while S
 - **Rewards and Badges:** Earn points through scans and eco-friendly activities.
 - **Scan History:** Review previous clothing scans.
 - **Eco Recommendations:** Explore reuse, care, repair, donation, and recycling options.
+
+## Project Screenshots
+
+### 1. About EcoScan
+![About EcoScan](docs/screenshots/about.png)
+
+### 2. Login
+![Login](docs/screenshots/login.png)
+
+### 3. Dashboard
+![Dashboard](docs/screenshots/dashboard.png)
+
+### 4. Clothing Scanner
+![Clothing Scanner](docs/screenshots/scanner.png)
+
+### 5. AI Scan Result
+![AI Scan Result](docs/screenshots/scan-result.png)
+
+### 6. Scan History
+![Scan History](docs/screenshots/scan-history.png)
+
+### 7. Rewards
+![Rewards](docs/screenshots/rewards.png)
 
 ## Tech Stack
 
@@ -34,23 +66,24 @@ Each user has a private account. PostgreSQL is supported for deployment, while S
 | AI | Google Gemini API (`google-genai`) |
 | Database | SQLAlchemy, PostgreSQL, SQLite |
 | Communication | REST API, JSON, JWT |
+| Deployment | Vercel, Render |
 
 ## Run Locally (Windows PowerShell)
 
 ### Prerequisites
 
-- Python
+- Python 3.12+
 - Node.js and npm
 - Gemini API key from Google AI Studio
 
-### 1. Clone the repository
+### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/EcoScan.git
+git clone https://github.com/shrutisharma564/EcoScan.git
 cd EcoScan
 ```
 
-### 2. Configure the backend
+### 2. Configure the Backend
 
 Create your environment file:
 
@@ -71,7 +104,7 @@ ENV=development
 
 Use your own API key and a strong random secret. Never commit `.env` to GitHub.
 
-### 3. Start the backend
+### 3. Start the Backend
 
 ```powershell
 .\run_backend.ps1
@@ -81,7 +114,7 @@ Backend API documentation:
 
 http://127.0.0.1:8000/docs
 
-### 4. Start the frontend
+### 4. Start the Frontend
 
 Open a new terminal:
 
@@ -93,7 +126,7 @@ Open the application:
 
 http://localhost:5173
 
-### 5. Optional testing
+### 5. Optional Testing
 
 ```powershell
 cd backend
@@ -119,21 +152,21 @@ For PostgreSQL, configure `DATABASE_URL` in `backend/.env` with your database co
 
 ```text
 React + TypeScript
-        |
-        | REST / JSON + JWT
-        v
-     FastAPI
-        |
-        +---- Gemini AI Service
-        |
-        +---- Carbon Footprint Engine
-        |
-        +---- Reward / Badge Engine
-        |
-        +---- SQLAlchemy
-                  |
-             PostgreSQL
-             / SQLite
+       |
+       | REST / JSON + JWT
+       v
+    FastAPI
+       |
+       +---- Gemini AI Service
+       |
+       +---- Carbon Footprint Engine
+       |
+       +---- Reward / Badge Engine
+       |
+       +---- SQLAlchemy
+                 |
+            PostgreSQL
+            / SQLite
 ```
 
 ## Carbon Footprint Methodology
@@ -194,11 +227,17 @@ Authentication tokens are currently stored in localStorage. HttpOnly cookie-base
 
 ## Deployment and Documentation
 
+EcoScan is deployed using:
+
+- **Frontend:** Vercel
+- **Backend:** Render
+- **Database:** PostgreSQL
+
+Additional documentation:
+
 - [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) – Deployment instructions
 - [`docs/CHECKLIST.md`](docs/CHECKLIST.md) – Project completion checklist
 - [`docs/EMISSION_SOURCES.md`](docs/EMISSION_SOURCES.md) – Research references
-
-Live demo: *Will be added after deployment.*
 
 ## Future Scope
 
