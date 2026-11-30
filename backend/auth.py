@@ -16,7 +16,7 @@ from models import PasswordResetToken, User, aware, utcnow
 from security import create_token, current_user, hash_password, rate_limit, verify_password
 
 router = APIRouter(prefix="/api/auth", tags=["auth"])
-EMAIL = re.compile(r"^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$")
+EMAIL = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 RESET_MINUTES = 30
 
 
