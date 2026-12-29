@@ -124,14 +124,13 @@ def analyze_image(image_bytes: bytes, mime: str) -> dict:
         client = genai.Client(api_key=key)
 
         resp = client.models.generate_content(
-            model=os.getenv("GEMINI_MODEL", "gemini-2.5-flash"),
+            model=os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite"),
             contents=[
                 types.Part.from_bytes(data=image_bytes, mime_type=mime),
                 PROMPT
             ],
             config=types.GenerateContentConfig(
-                response_mime_type="application/json",
-                temperature=0
+                response_mime_type="application/json"
             ),
         )
 
