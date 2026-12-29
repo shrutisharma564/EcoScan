@@ -95,7 +95,7 @@ Edit `backend\.env` and configure:
 
 ```env
 GEMINI_API_KEY=your_gemini_api_key
-GEMINI_MODEL=gemini-3.8-flash
+GEMINI_MODEL=gemini-3.5-flash-lite
 SECRET_KEY=your_long_random_secret
 DATABASE_URL=sqlite:///./ecoscan.db
 ALLOWED_ORIGINS=http://localhost:5173,http://127.0.0.1:5173
